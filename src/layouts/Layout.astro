@@ -1,0 +1,57 @@
+---
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = "Andrei Calo - Web & Software Developer Portfolio" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content={description} />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+	</head>
+	<body class="flex flex-col max-w-[550px] w-full min-h-screen mx-auto px-4 sm:px-0 relative">
+		<ThemeToggle />
+		<main class="grow">
+			<slot />
+		</main>
+		<Footer />
+
+		<script>
+			// Simple custom cursor animation on click
+			window.addEventListener("click", (t) => {
+				const e = document.createElement("div");
+				e.style.position = "fixed";
+				e.style.top = `${t.clientY}px`;
+				e.style.left = `${t.clientX}px`;
+				e.style.width = "6px";
+				e.style.height = "6px";
+				e.style.borderRadius = "50%";
+				e.style.background = "var(--color-text)";
+				e.style.pointerEvents = "none";
+				e.style.transform = "translate(-50%, -50%)";
+				e.style.zIndex = "9999";
+				document.body.appendChild(e);
+				e.animate(
+					{
+						transform: ["translate(-50%, -50%) scale(1)", "translate(-50%, -50%) scale(2.5)"],
+						opacity: [1, 0]
+					},
+					{ duration: 250, easing: "ease-out", fill: "forwards" }
+				).finished.then(() => e.remove());
+			});
+		</script>
+	</body>
+</html>

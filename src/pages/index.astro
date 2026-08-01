@@ -1,0 +1,471 @@
+---
+import Layout from "../layouts/Layout.astro";
+import InteractiveLogo from "../components/InteractiveLogo.astro";
+---
+
+<Layout title="Andrei Calo - Web & Software Developer">
+  <section
+    id="hero"
+    class="animate-section mt-36 flex flex-col items-start gap-4"
+    style="animation-delay: 0ms;"
+  >
+    <InteractiveLogo />
+    <p class="text-text font-semibold text-[20px]">Hi, I'm Andrei,</p>
+    <p class="text-gray font-normal text-[15px] leading-relaxed mt-3">
+      A Full-Stack Developer and a UI/UX designer. I build fast, scalable, and
+      modern web applications focused on great user experiences. I have a strong
+      passion for solving real-world problems and continuous learning. I am a
+      student for life.
+    </p>
+  </section>
+
+  <section
+    id="skills"
+    class="animate-section mt-16"
+    style="animation-delay: 200ms;"
+  >
+    <h2 class="text-text font-semibold text-[18px]">skills</h2>
+    <p class="text-gray font-normal text-[15px] mt-2 mb-4">
+      technologies I work with.
+    </p>
+
+    <div class="mb-4">
+      <h3 class="text-gray text-[14px] font-medium mb-2">Frontend</h3>
+      <div class="flex gap-2 flex-wrap">
+        {
+          [
+            "React",
+            "Next.js",
+            "Astro",
+            "TypeScript",
+            "JavaScript",
+            "Tailwind CSS",
+            "HTML/CSS",
+          ].map((skill) => (
+            <span class="border border-border px-3 py-1 rounded-md text-[13px] text-gray">
+              {skill}
+            </span>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <h3 class="text-gray text-[14px] font-medium mb-2">Backend & Database</h3>
+      <div class="flex gap-2 flex-wrap">
+        {
+          ["Node.js", "Python", "Java", "C/C++", "SQL", "PostgreSQL", "R"].map(
+            (skill) => (
+              <span class="border border-border px-3 py-1 rounded-md text-[13px] text-gray">
+                {skill}
+              </span>
+            ),
+          )
+        }
+      </div>
+    </div>
+
+    <div>
+      <h3 class="text-gray text-[14px] font-medium mb-2">Tools & DevOps</h3>
+      <div class="flex gap-2 flex-wrap">
+        {
+          [
+            "Git",
+            "Docker",
+            "DigitalOcean",
+            "Nginx",
+            "Linux",
+            "Vercel",
+            "Figma",
+          ].map((skill) => (
+            <span class="border border-border px-3 py-1 rounded-md text-[13px] text-gray">
+              {skill}
+            </span>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="projects"
+    class="animate-section mt-16"
+    style="animation-delay: 400ms;"
+  >
+    <div class="flex flex-wrap gap-y-2 items-center justify-between">
+      <h2 class="text-text font-semibold text-[18px]">featured projects</h2>
+      <a href="/projects" class="text-[14px] font-semibold text-gray hover:text-text hover:underline transition-colors duration-300 ease-in-out">See all projects</a>
+    </div>
+    <p class="text-gray font-normal text-[15px] mt-2 mb-5">stuff I built.</p>
+
+    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <li
+        class="border-border border rounded-md p-6 w-full hover:scale-[0.98] transform-gpu antialiased transition-transform cursor-pointer"
+      >
+        <a
+          href="https://chugalot.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div class="flex items-center justify-between space-x-1">
+            <h4 class="text-text font-semibold text-[16px]">Chug-a-lot</h4>
+            <svg
+              class="text-gray"
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="4.5" y1="11.5" x2="11.5" y2="4.5"></line>
+              <polyline points="4.5 4.5 11.5 4.5 11.5 11.5"></polyline>
+            </svg>
+          </div>
+          <p class="text-gray font-normal text-[14px] mt-3 leading-relaxed">
+            A hydration calculator web app with a personalized daily water
+            intake formula based on age, sex, weight, activity level, and
+            climate.
+          </p>
+          <div class="flex gap-2 mt-5 flex-wrap">
+            <span
+              class="border border-border px-2 py-1 rounded-md text-[12px] text-gray"
+              >React</span
+            >
+            <span
+              class="border border-border px-2 py-1 rounded-md text-[12px] text-gray"
+              >TypeScript</span
+            >
+            <span
+              class="border border-border px-2 py-1 rounded-md text-[12px] text-gray"
+              >Tailwind</span
+            >
+          </div>
+        </a>
+      </li>
+
+      <li
+        class="border-border border rounded-md p-6 w-full hover:scale-[0.98] transform-gpu antialiased transition-transform cursor-pointer"
+      >
+        <div class="flex items-center justify-between space-x-1">
+          <h4 class="text-text font-semibold text-[16px]">MobiLogic</h4>
+          <svg
+            class="text-gray"
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="4.5" y1="11.5" x2="11.5" y2="4.5"></line>
+            <polyline points="4.5 4.5 11.5 4.5 11.5 11.5"></polyline>
+          </svg>
+        </div>
+        <p class="text-gray font-normal text-[14px] mt-3 leading-relaxed">
+          A multi-threaded PSO system in C++ that evolves logic-gate circuits in
+          parallel to satisfy truth-table specs.
+        </p>
+        <div class="flex gap-2 mt-5 flex-wrap">
+          <span
+            class="border border-border px-2 py-1 rounded-md text-[12px] text-gray"
+            >C++</span
+          >
+          <span
+            class="border border-border px-2 py-1 rounded-md text-[12px] text-gray"
+            >Python</span
+          >
+          <span
+            class="border border-border px-2 py-1 rounded-md text-[12px] text-gray"
+            >Linux</span
+          >
+        </div>
+      </li>
+
+      <li
+        class="border-border border rounded-md p-6 w-full hover:scale-[0.98] transform-gpu antialiased transition-transform cursor-pointer"
+      >
+        <div class="flex items-center justify-between space-x-1">
+          <h4 class="text-text font-semibold text-[16px]">EIMS</h4>
+          <svg
+            class="text-gray"
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="4.5" y1="11.5" x2="11.5" y2="4.5"></line>
+            <polyline points="4.5 4.5 11.5 4.5 11.5 11.5"></polyline>
+          </svg>
+        </div>
+        <p class="text-gray font-normal text-[14px] mt-3 leading-relaxed">
+          A multi-role exam scheduling platform serving Admin, Faculty, and
+          Students. Features conflict detection to prevent double-booked rooms
+          and overlapping schedules.
+        </p>
+        <div class="flex gap-2 mt-5 flex-wrap">
+          <span
+            class="border border-border px-2 py-1 rounded-md text-[12px] text-gray"
+            >Next.js</span
+          >
+          <span
+            class="border border-border px-2 py-1 rounded-md text-[12px] text-gray"
+            >PostgreSQL</span
+          >
+          <span
+            class="border border-border px-2 py-1 rounded-md text-[12px] text-gray"
+            >Drizzle ORM</span
+          >
+        </div>
+      </li>
+
+      <li
+        class="border-border border rounded-md p-6 w-full hover:scale-[0.98] transform-gpu antialiased transition-transform cursor-pointer"
+      >
+        <a href="https://rmtczd-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">
+        <div class="flex items-center justify-between space-x-1">
+          <h4 class="text-text font-semibold text-[16px]">RMTCZD Artist Portfolio</h4>
+          <svg
+            class="text-gray"
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="4.5" y1="11.5" x2="11.5" y2="4.5"></line>
+            <polyline points="4.5 4.5 11.5 4.5 11.5 11.5"></polyline>
+          </svg>
+        </div>
+        <p class="text-gray font-normal text-[14px] mt-3 leading-relaxed">
+          A portfolio website built for an artist to showcase their work and creative identity. Developed with Next.js and deployed on Vercel for a fast, responsive experience.
+        </p>
+        <div class="flex gap-2 mt-5 flex-wrap">
+          <span
+            class="border border-border px-2 py-1 rounded-md text-[12px] text-gray"
+            >TypeScript</span
+          >
+          <span
+            class="border border-border px-2 py-1 rounded-md text-[12px] text-gray"
+            >Next.js</span
+          >
+          <span
+            class="border border-border px-2 py-1 rounded-md text-[12px] text-gray"
+            >TailwindCSS</span
+          >
+          <span
+            class="border border-border px-2 py-1 rounded-md text-[12px] text-gray"
+            >Vercel</span
+          >
+        </div>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section
+    id="experience"
+    class="animate-section mt-16"
+    style="animation-delay: 600ms;"
+  >
+    <h2 class="text-text font-semibold text-[18px]">experience</h2>
+    <p class="text-gray font-normal text-[15px] mt-2">
+      my professional journey.
+    </p>
+
+    <ul class="mt-5">
+      <li class="py-5 border-b-[0.1px] border-border">
+        <div class="flex justify-between items-start">
+          <div>
+            <h4 class="font-medium text-text text-[15px]">
+              Full-Stack Developer
+            </h4>
+            <p class="text-gray text-[14px] mt-1">
+              Construction Company Project Dashboard
+            </p>
+          </div>
+          <p class="text-gray font-medium text-[13px] text-right ml-4 shrink-0">
+            June - July 2026
+          </p>
+        </div>
+      </li>
+      <li class="py-5 border-b-[0.1px] border-border">
+        <div class="flex justify-between items-start">
+          <div>
+            <h4 class="font-medium text-text text-[15px]">
+              Frontend Developer
+            </h4>
+            <p class="text-gray text-[14px] mt-1">Online Accounting System</p>
+          </div>
+          <p class="text-gray font-medium text-[13px] text-right ml-4 shrink-0">
+            March - May 2026
+          </p>
+        </div>
+      </li>
+      <li class="py-5 border-b-[0.1px] border-border">
+        <div class="flex justify-between items-start">
+          <div>
+            <h4 class="font-medium text-text text-[15px]">
+              Frontend Developer Intern
+            </h4>
+            <p class="text-gray text-[14px] mt-1">
+              UP Resilience Institute and NOAH Center
+            </p>
+          </div>
+          <p class="text-gray font-medium text-[13px] text-right ml-4 shrink-0">
+            May - June 2025
+          </p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section
+    id="education"
+    class="animate-section mt-16"
+    style="animation-delay: 700ms;"
+  >
+    <h2 class="text-text font-semibold text-[18px]">education</h2>
+    <p class="text-gray font-normal text-[15px] mt-2">
+      my academic background.
+    </p>
+
+    <ul class="mt-5">
+      <li class="py-5 border-b-[0.1px] border-border">
+        <div class="flex justify-between items-start">
+          <div>
+            <h4 class="font-medium text-text text-[15px]">
+              University of the Philippines - Tacloban College
+            </h4>
+            <p class="text-gray text-[14px] mt-1">
+              Bachelor of Science in Computer Science
+            </p>
+            <p class="text-gray text-[13px] mt-2">• DOST-SEI Merit Scholar</p>
+          </div>
+          <p class="text-gray font-medium text-[13px] text-right ml-4 shrink-0">
+            Aug. 2022 - Present<br /><span class="font-normal text-[12px]"
+              >Tacloban City, Leyte</span
+            >
+          </p>
+        </div>
+      </li>
+      <li class="py-5 border-b-[0.1px] border-border">
+        <div class="flex justify-between items-start">
+          <div>
+            <h4 class="font-medium text-text text-[15px]">
+              Philippine Science High School - Eastern Visayas Campus
+            </h4>
+            <p class="text-gray text-[14px] mt-1">With High Honors</p>
+            <p class="text-gray text-[13px] mt-2">
+              • Director’s Lister<br />• Computer Science Elective
+            </p>
+          </div>
+          <p class="text-gray font-medium text-[13px] text-right ml-4 shrink-0">
+            Aug. 2016 - May 2022<br /><span class="font-normal text-[12px]"
+              >Palo, Leyte</span
+            >
+          </p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section
+    id="additional"
+    class="animate-section mt-16"
+    style="animation-delay: 800ms;"
+  >
+    <h2 class="text-text font-semibold text-[18px]">additional</h2>
+    <p class="text-gray font-normal text-[15px] mt-2">
+      certifications and eligibility.
+    </p>
+
+    <ul class="mt-5">
+      <li class="py-4 border-b-[0.1px] border-border">
+        <p class="text-text text-[14px]">
+          • Level 3 Certification in Test of Practical Competency in IT
+          (TOPCIT).
+        </p>
+      </li>
+      <li class="py-4 border-b-[0.1px] border-border">
+        <p class="text-text text-[14px]">
+          • Career Service Professional Eligible (CSPE) — Passed: May 2026 —
+          Rating: 91%
+        </p>
+      </li>
+    </ul>
+  </section>
+
+  <section
+    id="contact"
+    class="animate-section mt-20 mb-10"
+    style="animation-delay: 900ms;"
+  >
+    <h2 class="text-text font-semibold text-[18px]">contact</h2>
+    <p class="text-gray font-normal text-[15px] leading-relaxed mt-2">
+      connect with me on
+      <a
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1 p-2 text-text hover:underline"
+        href="https://github.com/Dreiski"
+      >
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"
+          ><path
+            fill-rule="evenodd"
+            d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+            clip-rule="evenodd"></path></svg
+        >
+        github
+      </a> ·
+      <a
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1 p-2 text-text hover:underline"
+        href="https://linkedin.com/in/andreibenedictcalo"
+      >
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"
+          ><path
+            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+          ></path></svg
+        >
+        linkedin
+      </a>
+      <span class="mx-2">or</span>
+      reach out to me at
+      <a
+        class="inline-flex items-center gap-1 text-text hover:underline"
+        href="mailto:andreicalo101@gmail.com"
+      >
+        <svg
+          class="w-4 h-4"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          ><path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+          ></path></svg
+        >
+        andreicalo101@gmail.com
+      </a>
+    </p>
+  </section>
+</Layout>

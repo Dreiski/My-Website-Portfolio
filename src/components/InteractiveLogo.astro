@@ -1,0 +1,75 @@
+---
+---
+<div class="w-fit">
+  <svg id="interactive-logo" width="45" height="45" viewBox="0 0 100 100" class="overflow-visible" style="color: var(--color-text);">
+    <!-- Face -->
+    <rect x="10" y="10" width="80" height="80" rx="20" fill="currentColor" />
+    
+    <!-- Eyes background -->
+    <rect x="25" y="35" width="16" height="16" rx="8" style="fill: var(--color-bg);" />
+    <rect x="59" y="35" width="16" height="16" rx="8" style="fill: var(--color-bg);" />
+    
+    <!-- Pupils -->
+    <circle id="left-pupil" cx="33" cy="43" r="4" fill="currentColor" />
+    <circle id="right-pupil" cx="67" cy="43" r="4" fill="currentColor" />
+    
+    <!-- Mouth -->
+    <path d="M 35 65 Q 50 75 65 65" style="stroke: var(--color-bg);" stroke-width="4" stroke-linecap="round" fill="none" />
+  </svg>
+</div>
+
+<script>
+  const leftPupil = document.getElementById('left-pupil');
+  const rightPupil = document.getElementById('right-pupil');
+  const logo = document.getElementById('interactive-logo');
+
+  if (leftPupil && rightPupil && logo) {
+    // Current positions for lerping
+    let currentX = 0;
+    let currentY = 0;
+    // Target positions
+    let targetX = 0;
+    let targetY = 0;
+
+    window.addEventListener('mousemove', (e) => {
+      const rect = logo.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      
+      const deltaX = e.clientX - centerX;
+      const deltaY = e.clientY - centerY;
+      
+      const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+      const maxMove = 4; 
+      
+      if (distance > 0) {
+        let moveX = (deltaX / distance) * maxMove;
+        let moveY = (deltaY / distance) * maxMove;
+
+        // Scale down movement if mouse is very close
+        const proximityThreshold = 200; // pixels
+        if (distance < proximityThreshold) {
+          moveX = (deltaX / proximityThreshold) * maxMove;
+          moveY = (deltaY / proximityThreshold) * maxMove;
+        }
+
+        targetX = moveX;
+        targetY = moveY;
+      }
+    });
+
+    // Smooth animation loop
+    function animate() {
+      // Lerp (Linear Interpolation) for smooth tracking
+      currentX += (targetX - currentX) * 0.2;
+      currentY += (targetY - currentY) * 0.2;
+
+      leftPupil.style.transform = `translate(${currentX}px, ${currentY}px)`;
+      rightPupil.style.transform = `translate(${currentX}px, ${currentY}px)`;
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  }
+</script>
