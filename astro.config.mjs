@@ -6,6 +6,8 @@ import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
+  site: "https://andrei-calo-portfolio.vercel.app",
+
   vite: {
     plugins: [tailwindcss()]
   },

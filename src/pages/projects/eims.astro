@@ -1,0 +1,32 @@
+---
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+---
+
+<ProjectLayout
+  name="EIMS"
+  date="December 2025"
+  summary="A multi-role exam scheduling platform serving Admin, Faculty, and Student users."
+  tags={["React", "Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "Git"]}
+>
+  <h2>The problem</h2>
+  <p>
+    Scheduling exams by hand makes it easy to book the same room twice, assign
+    a proctor to two exams at once, or give students overlapping exams. EIMS
+    gives admins, faculty, and students one place to plan and see the exam
+    schedule.
+  </p>
+
+  <h2>My role</h2>
+  <p>
+    I led development, guided the architecture, and built the core scheduling
+    module.
+  </p>
+
+  <h2>Conflict detection</h2>
+  <p>The scheduling module detects and prevents:</p>
+  <ul>
+    <li>double-booked rooms,</li>
+    <li>proctors assigned to more than one exam at the same time,</li>
+    <li>students with overlapping exams.</li>
+  </ul>
+</ProjectLayout>

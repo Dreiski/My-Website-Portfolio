@@ -1,0 +1,31 @@
+---
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+import { projects, type Project } from "../../data/projects";
+
+export function getStaticPaths() {
+  return projects
+    .filter((project) => !project.customPage)
+    .map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props as { project: Project };
+---
+
+<ProjectLayout
+  name={project.name}
+  summary={project.description}
+  date={project.date}
+  tags={project.tags}
+  screenshots={project.screenshots}
+>
+  {
+    project.highlights && (
+      <>
+        <h2>Highlights</h2>
+        <ul>
+          {project.highlights.map((item) => <li>{item}</li>)}
+        </ul>
+      </>
+    )
+  }
+</ProjectLayout>

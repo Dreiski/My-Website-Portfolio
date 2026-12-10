@@ -1,0 +1,63 @@
+---
+import Layout from "./Layout.astro";
+import Carousel from "../components/Carousel.astro";
+import type { Screenshot } from "../data/projects";
+
+interface Props {
+  name: string;
+  summary: string;
+  date?: string;
+  tags: string[];
+  screenshots?: Screenshot[];
+}
+
+const { name, summary, date, tags, screenshots = [] } = Astro.props;
+---
+
+<Layout title={`${name} | Andrei Benedict Calo`} description={summary}>
+  <article class="animate-section mt-16 mb-20" style="animation-delay: 0ms;">
+    <a href="/projects" class="text-gray hover:text-text text-[14px] font-medium transition-colors mb-8 inline-flex items-center gap-1 group">
+      <svg class="transform group-hover:-translate-x-1 transition-transform" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      All projects
+    </a>
+    <h1 class="text-text font-semibold text-[22px]">{name}</h1>
+    {date && <p class="text-gray text-[13px] font-medium mt-1">{date}</p>}
+    <p class="text-gray text-[15px] leading-relaxed mt-4">{summary}</p>
+    <div class="flex gap-2 mt-4 flex-wrap">
+      {tags.map((tag) => (
+        <span class="border border-border px-2 py-1 rounded-md text-[12px] text-gray">{tag}</span>
+      ))}
+    </div>
+    {screenshots.length > 0 && <Carousel screenshots={screenshots} label={`${name} screenshots`} />}
+    <div class="case-study mt-10 text-[15px] leading-relaxed text-gray">
+      <slot />
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .case-study :global(h2) {
+    color: var(--color-text);
+    font-weight: 600;
+    font-size: 17px;
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+  }
+  .case-study :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .case-study :global(ul) {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .case-study :global(li) {
+    margin-top: 0.35rem;
+  }
+  .case-study :global(code) {
+    color: var(--color-text);
+    font-size: 13px;
+  }
+</style>

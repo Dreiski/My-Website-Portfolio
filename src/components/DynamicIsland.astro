@@ -1,0 +1,307 @@
+---
+// A macOS "Dynamic Island" style header: a black notch hanging from the top of the screen.
+// Compact, it shows the section you are reading and a scroll-progress ring.
+// Hover (or tap / Enter) expands it downward to reveal the navigation and theme toggle.
+import ThemeToggle from "./ThemeToggle.astro";
+
+interface Props {
+  /** Shown in the compact island when no section is being tracked. */
+  label: string;
+}
+
+const { label } = Astro.props;
+const links = [
+  { label: "Projects", href: "/#projects" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Contact", href: "/#contact" },
+];
+---
+
+<div class="island-wrap" data-island-wrap>
+  <nav class="island" aria-label="Main" data-island data-expanded="false">
+    <button type="button" class="island-bar" aria-expanded="false" aria-controls="island-panel" aria-label="Open menu" data-island-bar>
+      <svg class="island-face" width="20" height="20" viewBox="0 0 100 100" aria-hidden="true">
+        <rect x="10" y="10" width="80" height="80" rx="22" fill="currentColor"></rect>
+        <rect x="25" y="35" width="16" height="16" rx="8" fill="#000"></rect>
+        <rect x="59" y="35" width="16" height="16" rx="8" fill="#000"></rect>
+        <path d="M 35 65 Q 50 75 65 65" stroke="#000" stroke-width="7" stroke-linecap="round" fill="none"></path>
+      </svg>
+      <span class="island-label" data-island-label data-default={label}>{label}</span>
+      <svg class="island-ring" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
+        <circle cx="10" cy="10" r="8" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2.5"></circle>
+        <circle cx="10" cy="10" r="8" fill="none" stroke="#30d158" stroke-width="2.5" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 10 10)" data-island-progress></circle>
+      </svg>
+    </button>
+
+    <div id="island-panel" class="island-panel" inert data-island-panel>
+      <ul class="island-links">
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} class="island-link">{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <ThemeToggle class="island-theme" />
+    </div>
+  </nav>
+</div>
+
+<style>
+  .island-wrap {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .island {
+    --spring: cubic-bezier(0.32, 1.45, 0.6, 1);
+    position: relative;
+    pointer-events: auto;
+    width: 216px;
+    height: 38px;
+    background: #000;
+    color: #fafafa;
+    border-radius: 0 0 19px 19px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07);
+    overflow: visible;
+    transition:
+      width 0.55s var(--spring),
+      height 0.55s var(--spring),
+      border-radius 0.55s var(--spring),
+      box-shadow 0.3s ease;
+    font-family: var(--font-inter);
+  }
+  :global(:root.light) .island {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Concave "ears" that blend the island into the top edge, like a notch. */
+  .island::before,
+  .island::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 12px;
+    height: 12px;
+    pointer-events: none;
+  }
+  .island::before {
+    left: -12px;
+    background: radial-gradient(circle at 0 100%, transparent 11.5px, #000 12px);
+  }
+  .island::after {
+    right: -12px;
+    background: radial-gradient(circle at 100% 100%, transparent 11.5px, #000 12px);
+  }
+
+  .island[data-expanded="true"] {
+    width: min(372px, calc(100vw - 32px));
+    height: 100px;
+    border-radius: 0 0 30px 30px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+
+  .island-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 38px;
+    padding: 0 12px 0 14px;
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    border-radius: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .island-bar:focus-visible {
+    outline: 2px solid #0a84ff;
+    outline-offset: 2px;
+  }
+
+  .island-face {
+    flex: none;
+    color: #fafafa;
+  }
+
+  .island-label {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: opacity 0.18s ease, transform 0.18s ease, filter 0.18s ease;
+  }
+  .island-label.swapping {
+    opacity: 0;
+    transform: translateY(-4px);
+    filter: blur(3px);
+  }
+
+  .island-ring {
+    flex: none;
+  }
+  .island-ring circle[data-island-progress] {
+    transition: stroke-dasharray 0.15s linear;
+  }
+
+  .island-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px 0 12px;
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+    filter: blur(6px);
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease, filter 0.18s ease, visibility 0s linear 0.18s;
+  }
+  .island[data-expanded="true"] .island-panel {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.3s ease 0.12s, transform 0.3s ease 0.12s, filter 0.3s ease 0.12s, visibility 0s;
+  }
+
+  .island-links {
+    display: flex;
+    gap: 6px;
+  }
+  .island-link {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fafafa;
+    background: rgba(255, 255, 255, 0.1);
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .island-link:hover,
+  .island-link:focus-visible {
+    background: rgba(255, 255, 255, 0.2);
+    outline: none;
+  }
+  .island-link:active {
+    transform: scale(0.95);
+  }
+
+  :global(.island-theme) {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    color: #fafafa;
+    background: rgba(255, 255, 255, 0.1);
+    transition: background 0.2s ease;
+  }
+  :global(.island-theme:hover) {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  @media (max-width: 380px) {
+    .island-link {
+      padding: 8px 10px;
+      font-size: 12.5px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .island,
+    .island-panel,
+    .island-label {
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+    }
+  }
+</style>
+
+<script>
+  const island = document.querySelector<HTMLElement>("[data-island]")!;
+  const bar = island.querySelector<HTMLButtonElement>("[data-island-bar]")!;
+  const panel = island.querySelector<HTMLElement>("[data-island-panel]")!;
+  const labelEl = island.querySelector<HTMLElement>("[data-island-label]")!;
+  const progress = island.querySelector<SVGCircleElement>("[data-island-progress]")!;
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  // ---- expand / collapse ----
+  let leaveTimer = 0;
+  const setExpanded = (open: boolean) => {
+    island.dataset.expanded = String(open);
+    bar.setAttribute("aria-expanded", String(open));
+    bar.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    panel.inert = !open;
+  };
+
+  bar.addEventListener("click", () => setExpanded(island.dataset.expanded !== "true"));
+  if (canHover) {
+    island.addEventListener("mouseenter", () => { clearTimeout(leaveTimer); setExpanded(true); });
+    island.addEventListener("mouseleave", () => { leaveTimer = window.setTimeout(() => setExpanded(false), 220); });
+  }
+  document.addEventListener("click", (e) => {
+    if (!island.contains(e.target as Node)) setExpanded(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && island.dataset.expanded === "true") { setExpanded(false); bar.focus(); }
+  });
+  island.addEventListener("focusout", (e) => {
+    if (!island.contains(e.relatedTarget as Node)) setExpanded(false);
+  });
+  panel.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setExpanded(false)));
+
+  // ---- live activity: current section + reading progress ----
+  const NAMES: Record<string, string> = {
+    skills: "Skills",
+    projects: "Featured projects",
+    experience: "Experience",
+    education: "Education",
+    additional: "Certifications",
+    contact: "Contact",
+  };
+  const defaultLabel = labelEl.dataset.default ?? "";
+  let shown = labelEl.textContent ?? "";
+  let swapTimer = 0;
+  const showLabel = (text: string) => {
+    if (text === shown) return;
+    shown = text;
+    clearTimeout(swapTimer);
+    labelEl.classList.add("swapping");
+    swapTimer = window.setTimeout(() => {
+      labelEl.textContent = text;
+      labelEl.classList.remove("swapping");
+    }, 160);
+  };
+
+  const sections = [...document.querySelectorAll<HTMLElement>("main section[id]")].filter((s) => NAMES[s.id]);
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    progress.setAttribute("stroke-dasharray", `${pct.toFixed(1)} 100`);
+
+    // The section whose top has passed a third of the way down the screen.
+    const line = window.innerHeight / 3;
+    let current = "";
+    for (const s of sections) if (s.getBoundingClientRect().top <= line) current = s.id;
+    showLabel(current ? NAMES[current] : defaultLabel);
+  };
+  let frame = 0;
+  window.addEventListener("scroll", () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(onScroll); }, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+</script>

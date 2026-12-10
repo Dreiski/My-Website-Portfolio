@@ -1,29 +1,62 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import InteractiveLogo from "../components/InteractiveLogo.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { projects } from "../data/projects";
+
+const experience = [
+  {
+    role: "Software Engineer (AI Trainer)",
+    org: "DataAnnotation",
+    dates: "July - Dec. 2026",
+    summary:
+      "Evaluated AI model responses on real-world software engineering tasks and designed coding tasks with reference solutions and automated tests across multiple tech stacks.",
+  },
+  {
+    role: "Full-Stack Developer",
+    org: "Construction Company Project Dashboard",
+    dates: "May - June 2026",
+    summary:
+      "Built a mobile-first dashboard tracking materials, budget versus actual spending, and progress across 3 concurrent projects; deployed with Docker on a self-managed DigitalOcean VPS.",
+  },
+  {
+    role: "Frontend Developer",
+    org: "Online Accounting System",
+    dates: "Jan. - April 2026",
+    summary:
+      "Led frontend development of a Philippine accounting and tax compliance SaaS, building the Chart of Accounts, Contacts, and KPI dashboard views from Figma in React, TypeScript, and Vite.",
+  },
+  {
+    role: "Frontend Developer Intern",
+    org: "UP Resilience Institute and NOAH Center",
+    dates: "May - June 2025",
+    summary:
+      "Designed in Figma and built the Leaderboard page for the GINA App, now live on the production website.",
+  },
+];
 ---
 
 <Layout title="Andrei Benedict Calo">
   <section
     id="hero"
-    class="animate-section mt-36 flex flex-col items-start gap-4"
+    class="animate-section mt-16 flex flex-col items-start gap-4"
     style="animation-delay: 0ms;"
   >
     <InteractiveLogo />
     <p class="text-text font-semibold text-[20px]">Hi, I'm Andrei,</p>
     <p class="text-gray font-normal text-[15px] leading-relaxed mt-3">
-      A Full-Stack Developer and a UI/UX designer. I build fast, scalable, and
-      modern web applications focused on great user experiences. I have a strong
-      passion for solving real-world problems and continuous learning. I am a
-      student for life.
+      A full-stack developer and UI/UX designer from the Philippines, building
+      client dashboards and SaaS frontends with React, Next.js, and TypeScript.
+      Most recently a Software Engineer (AI Trainer) at DataAnnotation, where I
+      evaluated how AI models handle real-world coding tasks.
     </p>
 
-    <div class="mt-2">
+    <div class="mt-2 flex flex-wrap items-center gap-4">
       <a
         href="/resume.pdf"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 px-4 py-2 mt-2 text-[14px] font-medium text-bg bg-text rounded-md hover:scale-[0.98] transition-transform"
+        class="inline-flex items-center gap-2 px-4 py-2 text-[14px] font-medium text-bg bg-text rounded-md hover:scale-[0.98] transition-transform"
       >
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -105,7 +138,7 @@ import InteractiveLogo from "../components/InteractiveLogo.astro";
 
   <section
     id="projects"
-    class="animate-section mt-16"
+    class="animate-section mt-16 scroll-mt-20"
     style="animation-delay: 400ms;"
   >
     <div class="flex flex-wrap gap-y-2 items-center justify-between">
@@ -119,251 +152,44 @@ import InteractiveLogo from "../components/InteractiveLogo.astro";
     <p class="text-gray font-normal text-[15px] mt-2 mb-5">stuff I built.</p>
 
     <ul class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-      <li
-        class="border-border border rounded-md p-6 w-full hover:scale-[0.98] transform-gpu antialiased transition-transform cursor-pointer"
-      >
-        <a
-          href="https://chugalot.vercel.app/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <div class="flex items-center justify-between space-x-1">
-            <h4 class="text-text font-semibold text-[16px]">Chug-a-lot</h4>
-            <svg
-              class="text-gray"
-              xmlns="http://www.w3.org/2000/svg"
-              width="18"
-              height="18"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <line x1="4.5" y1="11.5" x2="11.5" y2="4.5"></line>
-              <polyline points="4.5 4.5 11.5 4.5 11.5 11.5"></polyline>
-            </svg>
-          </div>
-          <p class="text-gray font-normal text-[14px] mt-3 leading-relaxed">
-            A hydration calculator web app with a personalized daily water
-            intake formula based on age, sex, weight, activity level, and
-            climate.
-          </p>
-          <div class="flex gap-2 mt-5 flex-wrap">
-            <span
-              class="border border-border px-2 py-1 rounded-md text-[12px] text-gray"
-              >React</span
-            >
-            <span
-              class="border border-border px-2 py-1 rounded-md text-[12px] text-gray"
-              >TypeScript</span
-            >
-            <span
-              class="border border-border px-2 py-1 rounded-md text-[12px] text-gray"
-              >Tailwind</span
-            >
-          </div>
-        </a>
-      </li>
-
-      <li
-        class="border-border border rounded-md p-6 w-full hover:scale-[0.98] transform-gpu antialiased transition-transform cursor-pointer"
-      >
-        <div class="flex items-center justify-between space-x-1">
-          <h4 class="text-text font-semibold text-[16px]">MobiLogic</h4>
-          <svg
-            class="text-gray"
-            xmlns="http://www.w3.org/2000/svg"
-            width="18"
-            height="18"
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <line x1="4.5" y1="11.5" x2="11.5" y2="4.5"></line>
-            <polyline points="4.5 4.5 11.5 4.5 11.5 11.5"></polyline>
-          </svg>
-        </div>
-        <p class="text-gray font-normal text-[14px] mt-3 leading-relaxed">
-          A multi-threaded PSO system in C++ that evolves logic-gate circuits in
-          parallel to satisfy truth-table specs.
-        </p>
-        <div class="flex gap-2 mt-5 flex-wrap">
-          <span
-            class="border border-border px-2 py-1 rounded-md text-[12px] text-gray"
-            >C++</span
-          >
-          <span
-            class="border border-border px-2 py-1 rounded-md text-[12px] text-gray"
-            >Python</span
-          >
-          <span
-            class="border border-border px-2 py-1 rounded-md text-[12px] text-gray"
-            >Linux</span
-          >
-        </div>
-      </li>
-
-      <li
-        class="border-border border rounded-md p-6 w-full hover:scale-[0.98] transform-gpu antialiased transition-transform cursor-pointer"
-      >
-        <div class="flex items-center justify-between space-x-1">
-          <h4 class="text-text font-semibold text-[16px]">EIMS</h4>
-          <svg
-            class="text-gray"
-            xmlns="http://www.w3.org/2000/svg"
-            width="18"
-            height="18"
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <line x1="4.5" y1="11.5" x2="11.5" y2="4.5"></line>
-            <polyline points="4.5 4.5 11.5 4.5 11.5 11.5"></polyline>
-          </svg>
-        </div>
-        <p class="text-gray font-normal text-[14px] mt-3 leading-relaxed">
-          A multi-role exam scheduling platform serving Admin, Faculty, and
-          Students. Features conflict detection to prevent double-booked rooms
-          and overlapping schedules.
-        </p>
-        <div class="flex gap-2 mt-5 flex-wrap">
-          <span
-            class="border border-border px-2 py-1 rounded-md text-[12px] text-gray"
-            >Next.js</span
-          >
-          <span
-            class="border border-border px-2 py-1 rounded-md text-[12px] text-gray"
-            >PostgreSQL</span
-          >
-          <span
-            class="border border-border px-2 py-1 rounded-md text-[12px] text-gray"
-            >Drizzle ORM</span
-          >
-        </div>
-      </li>
-
-      <li
-        class="border-border border rounded-md p-6 w-full hover:scale-[0.98] transform-gpu antialiased transition-transform cursor-pointer"
-      >
-        <a
-          href="https://rmtczd-portfolio.vercel.app/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <div class="flex items-center justify-between space-x-1">
-            <h4 class="text-text font-semibold text-[16px]">
-              RMTCZD Artist Portfolio
-            </h4>
-            <svg
-              class="text-gray"
-              xmlns="http://www.w3.org/2000/svg"
-              width="18"
-              height="18"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <line x1="4.5" y1="11.5" x2="11.5" y2="4.5"></line>
-              <polyline points="4.5 4.5 11.5 4.5 11.5 11.5"></polyline>
-            </svg>
-          </div>
-          <p class="text-gray font-normal text-[14px] mt-3 leading-relaxed">
-            A portfolio website built for an artist to showcase their work and
-            creative identity. Developed with Next.js and deployed on Vercel for
-            a fast, responsive experience.
-          </p>
-          <div class="flex gap-2 mt-5 flex-wrap">
-            <span
-              class="border border-border px-2 py-1 rounded-md text-[12px] text-gray"
-              >TypeScript</span
-            >
-            <span
-              class="border border-border px-2 py-1 rounded-md text-[12px] text-gray"
-              >Next.js</span
-            >
-            <span
-              class="border border-border px-2 py-1 rounded-md text-[12px] text-gray"
-              >TailwindCSS</span
-            >
-            <span
-              class="border border-border px-2 py-1 rounded-md text-[12px] text-gray"
-              >Vercel</span
-            >
-          </div>
-        </a>
-      </li>
+      {projects.filter((p) => p.featured).map((project) => <ProjectCard project={project} />)}
     </ul>
   </section>
 
   <section
     id="experience"
-    class="animate-section mt-16"
+    class="animate-section mt-16 scroll-mt-20"
     style="animation-delay: 600ms;"
   >
     <h2 class="text-text font-semibold text-[18px]">experience</h2>
     <p class="text-gray font-normal text-[15px] mt-2">
-      my professional journey.
+      my professional journey. full details in my{" "}
+      <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" class="text-text hover:underline">resume</a>.
     </p>
 
     <ul class="mt-5">
-      <li class="py-5 border-b-[0.1px] border-border">
-        <div class="flex justify-between items-start">
-          <div>
-            <h4 class="font-medium text-text text-[15px]">
-              Full-Stack Developer
-            </h4>
-            <p class="text-gray text-[14px] mt-1">
-              Construction Company Project Dashboard
+      {
+        experience.map((job) => (
+          <li class="py-5 border-b-[0.1px] border-border">
+            <div class="flex justify-between items-start">
+              <div>
+                <h3 class="font-medium text-text text-[15px]">{job.role}</h3>
+                <p class="text-gray text-[14px] mt-1">{job.org}</p>
+              </div>
+              <p class="text-gray font-medium text-[13px] text-right ml-4 shrink-0">
+                {job.dates}
+              </p>
+            </div>
+            <p class="text-gray text-[13px] leading-relaxed mt-2">
+              {job.summary}
             </p>
-          </div>
-          <p class="text-gray font-medium text-[13px] text-right ml-4 shrink-0">
-            June - July 2026
-          </p>
-        </div>
-      </li>
-      <li class="py-5 border-b-[0.1px] border-border">
-        <div class="flex justify-between items-start">
-          <div>
-            <h4 class="font-medium text-text text-[15px]">
-              Frontend Developer
-            </h4>
-            <p class="text-gray text-[14px] mt-1">Online Accounting System</p>
-          </div>
-          <p class="text-gray font-medium text-[13px] text-right ml-4 shrink-0">
-            March - May 2026
-          </p>
-        </div>
-      </li>
-      <li class="py-5 border-b-[0.1px] border-border">
-        <div class="flex justify-between items-start">
-          <div>
-            <h4 class="font-medium text-text text-[15px]">
-              Frontend Developer Intern
-            </h4>
-            <p class="text-gray text-[14px] mt-1">
-              UP Resilience Institute and NOAH Center
-            </p>
-          </div>
-          <p class="text-gray font-medium text-[13px] text-right ml-4 shrink-0">
-            May - June 2025
-          </p>
-        </div>
-      </li>
+          </li>
+        ))
+      }
     </ul>
   </section>
 
-  <section
+<section
     id="education"
     class="animate-section mt-16"
     style="animation-delay: 700ms;"
@@ -377,9 +203,9 @@ import InteractiveLogo from "../components/InteractiveLogo.astro";
       <li class="py-5 border-b-[0.1px] border-border">
         <div class="flex justify-between items-start">
           <div>
-            <h4 class="font-medium text-text text-[15px]">
+            <h3 class="font-medium text-text text-[15px]">
               University of the Philippines - Tacloban College
-            </h4>
+            </h3>
             <p class="text-gray text-[14px] mt-1">
               Bachelor of Science in Computer Science
             </p>
@@ -395,12 +221,12 @@ import InteractiveLogo from "../components/InteractiveLogo.astro";
       <li class="py-5 border-b-[0.1px] border-border">
         <div class="flex justify-between items-start">
           <div>
-            <h4 class="font-medium text-text text-[15px]">
+            <h3 class="font-medium text-text text-[15px]">
               Philippine Science High School - Eastern Visayas Campus
-            </h4>
+            </h3>
             <p class="text-gray text-[14px] mt-1">With High Honors</p>
             <p class="text-gray text-[13px] mt-2">
-              • Director’s Lister<br />• Computer Science Elective
+              • Director’s Lister
             </p>
           </div>
           <p class="text-gray font-medium text-[13px] text-right ml-4 shrink-0">
@@ -441,7 +267,7 @@ import InteractiveLogo from "../components/InteractiveLogo.astro";
 
   <section
     id="contact"
-    class="animate-section mt-20 mb-10"
+    class="animate-section mt-20 mb-10 scroll-mt-20"
     style="animation-delay: 900ms;"
   >
     <h2 class="text-text font-semibold text-[18px]">contact</h2>

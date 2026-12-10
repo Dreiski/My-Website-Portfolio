@@ -1,14 +1,23 @@
 ---
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
-import ThemeToggle from '../components/ThemeToggle.astro';
+import DynamicIsland from '../components/DynamicIsland.astro';
 
 interface Props {
 	title: string;
 	description?: string;
+	/** Text in the compact Dynamic Island before any section is tracked. */
+	islandLabel?: string;
 }
 
-const { title, description = "Andrei Calo - Web & Software Developer Portfolio" } = Astro.props;
+const {
+	title,
+	description = "Andrei Benedict Calo, full-stack developer and UI/UX designer from the Philippines building client dashboards and SaaS frontends with React, Next.js, and TypeScript.",
+	islandLabel = title.includes(" | ") ? title.split(" | ")[0] : "Hi, I'm Andrei",
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og-image.png', Astro.site);
 ---
 
 <!doctype html>
@@ -16,14 +25,28 @@ const { title, description = "Andrei Calo - Web & Software Developer Portfolio" 
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="description" content={description} />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<link rel="icon" type="image/svg+xml" href="/file.svg" />
 		<link rel="icon" href="/face.ico" />
+		<link rel="canonical" href={canonical} />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Andrei Benedict Calo" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
 	</head>
 	<body class="flex flex-col max-w-[550px] w-full min-h-screen mx-auto px-4 sm:px-0 relative">
-		<ThemeToggle />
+		<DynamicIsland label={islandLabel} />
 		<main class="grow">
 			<slot />
 		</main>

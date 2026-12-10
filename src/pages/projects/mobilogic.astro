@@ -1,0 +1,31 @@
+---
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+---
+
+<ProjectLayout
+  name="MobiLogic"
+  date="February 2026"
+  summary="A multi-threaded particle swarm optimization (PSO) system in C++ that evolves logic-gate circuits in parallel to satisfy truth-table specifications."
+  tags={["C++", "C", "Python", "Ubuntu"]}
+>
+  <h2>The problem</h2>
+  <p>
+    Given a truth table, find a circuit of logic gates that produces exactly
+    those outputs. MobiLogic searches for such circuits with particle swarm
+    optimization. The original tool was a legacy single-threaded C program,
+    so every candidate circuit was evaluated one after another.
+  </p>
+
+  <h2>What I built</h2>
+  <ul>
+    <li>
+      A C++ rewrite that runs the PSO search across multiple threads, evolving
+      candidate circuits in parallel instead of sequentially.
+    </li>
+    <li>
+      Automatic Boolean expression synthesis: the optimized circuit matrix is
+      translated into readable <code>AND</code> / <code>OR</code> /
+      <code>NOT</code> / <code>XOR</code> equations, one per output.
+    </li>
+  </ul>
+</ProjectLayout>

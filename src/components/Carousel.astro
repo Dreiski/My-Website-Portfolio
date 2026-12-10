@@ -1,0 +1,125 @@
+---
+import type { Screenshot } from "../data/projects";
+
+interface Props {
+  screenshots: Screenshot[];
+  label: string;
+}
+
+const { screenshots, label } = Astro.props;
+---
+
+<section class="carousel mt-10" aria-roledescription="carousel" aria-label={label} data-carousel>
+  <div
+    class="track flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-text rounded-md"
+    tabindex="0"
+    data-track
+  >
+    {
+      screenshots.map((shot, i) => (
+        <figure
+          class="slide snap-center shrink-0 w-[68%] sm:w-[230px] first:ml-[16%] last:mr-[16%] sm:first:ml-[calc(50%-115px)] sm:last:mr-[calc(50%-115px)]"
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${i + 1} of ${screenshots.length}`}
+          data-slide
+        >
+          <img
+            src={shot.src}
+            alt={shot.alt}
+            width="390"
+            height="844"
+            loading={i < 2 ? "eager" : "lazy"}
+            decoding="async"
+            class="w-full h-auto rounded-[22px] border border-border shadow-sm bg-gray/10"
+          />
+        </figure>
+      ))
+    }
+  </div>
+
+  <p class="caption text-gray text-[13px] text-center mt-4 min-h-[1.5em]" aria-live="polite" data-caption>
+    {screenshots[0]?.alt}
+  </p>
+
+  <div class="flex items-center justify-center gap-4 mt-3">
+    <button type="button" class="nav-btn p-2 rounded-md border border-border text-text hover:bg-gray/10 disabled:opacity-30 transition" aria-label="Previous screenshot" data-prev>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="10 3 5 8 10 13" /></svg>
+    </button>
+    <div class="flex items-center gap-2" data-dots>
+      {
+        screenshots.map((_, i) => (
+          <button
+            type="button"
+            class="dot h-2 w-2 rounded-full bg-gray/40 transition-all"
+            aria-label={`Show screenshot ${i + 1}`}
+            data-dot={i}
+          />
+        ))
+      }
+    </div>
+    <button type="button" class="nav-btn p-2 rounded-md border border-border text-text hover:bg-gray/10 disabled:opacity-30 transition" aria-label="Next screenshot" data-next>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 3 11 8 6 13" /></svg>
+    </button>
+  </div>
+</section>
+
+<style>
+  .track {
+    scrollbar-width: none;
+  }
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+  .dot[aria-current="true"] {
+    width: 1.25rem;
+    background-color: var(--color-text);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-carousel]").forEach((root) => {
+    const track = root.querySelector<HTMLElement>("[data-track]")!;
+    const slides = [...root.querySelectorAll<HTMLElement>("[data-slide]")];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>("[data-dot]")];
+    const prev = root.querySelector<HTMLButtonElement>("[data-prev]")!;
+    const next = root.querySelector<HTMLButtonElement>("[data-next]")!;
+    const caption = root.querySelector<HTMLElement>("[data-caption]")!;
+    let current = 0;
+
+    const goTo = (i: number) => {
+      const slide = slides[Math.max(0, Math.min(slides.length - 1, i))];
+      track.scrollTo({ left: slide.offsetLeft - (track.clientWidth - slide.clientWidth) / 2, behavior: "smooth" });
+    };
+
+    const update = () => {
+      const center = track.scrollLeft + track.clientWidth / 2;
+      let best = 0;
+      slides.forEach((s, i) => {
+        const d = Math.abs(s.offsetLeft + s.clientWidth / 2 - center);
+        const bd = Math.abs(slides[best].offsetLeft + slides[best].clientWidth / 2 - center);
+        if (d < bd) best = i;
+      });
+      current = best;
+      dots.forEach((d, i) => d.setAttribute("aria-current", String(i === current)));
+      caption.textContent = slides[current].querySelector("img")?.alt ?? "";
+      prev.disabled = current === 0;
+      next.disabled = current === slides.length - 1;
+    };
+
+    let frame = 0;
+    track.addEventListener("scroll", () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    }, { passive: true });
+    prev.addEventListener("click", () => goTo(current - 1));
+    next.addEventListener("click", () => goTo(current + 1));
+    dots.forEach((d, i) => d.addEventListener("click", () => goTo(i)));
+    track.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); goTo(current - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); goTo(current + 1); }
+    });
+    window.addEventListener("resize", update);
+    update();
+  });
+</script>
